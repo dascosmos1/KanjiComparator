@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kanji-comparator"
+version = "0.1.0"
+description = "Siamese CNN that decides whether a handwritten kanji matches a target kanji."
+readme = "README.md"
+# numpy 2.5 / scikit-learn 1.10 / scipy no longer support 3.11. Tested on 3.14.
+requires-python = ">=3.12"
+dependencies = [
+    "torch~=2.16.0",
+    "torchvision~=0.29.2",
+    "numpy~=2.5.5",
+    "pillow~=13.0.0",
+    "scikit-learn~=1.10.0",
+    "matplotlib~=3.11.2",
+    "fonttools~=4.69.1",       # font coverage check in scripts/generate_synthetic.py
+]
+
+[project.optional-dependencies]
+# Only scripts/render_references.py needs these. svglib[bitmaps] pulls rlPyCairo + pycairo, which
+# reportlab's renderPM needs to write PNGs. pycairo has no macOS/Linux wheels and builds against the
+# system cairo (brew install cairo pkg-config / apt install libcairo2-dev).
+render = [
+    "svglib[bitmaps]~=2.6.0",
+    "reportlab~=5.1.3",
+]
+dev = [
+    "pytest>=8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
