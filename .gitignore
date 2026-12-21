@@ -1,3 +1,23 @@
-/kanji/
-/kanji-dataset/
-/mlmodel/
+# Data and training outputs (see docs/DATA.md) — keep only the folder READMEs
+/data/**
+!/data/README.md
+/outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+.env
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
